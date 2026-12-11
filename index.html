@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f2d">
+<title>A Little Surprise ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--pink:#ff8fbd;--lav:#c9a7ff;--cream:#fff4e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 15% 15%,#42245f 0,transparent 42%),radial-gradient(ellipse at 85% 80%,#4b2253 0,transparent 38%),#160f2d;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 55%),radial-gradient(2px 2px at 85% 65%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 35% 80%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 55% 48%,#fff 50%,transparent 55%);background-size:300px 300px;opacity:.45;animation:twinkle 5s ease-in-out infinite alternate}
+.stars:before,.stars:after{content:"";transform:translate(90px,60px) scale(1.3);opacity:.5}.stars:after{transform:translate(-70px,-40px) scale(.8)}
+@keyframes twinkle{to{opacity:.9}}
+main{width:min(720px,92vw);margin:auto;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:38px 0;position:relative;z-index:1}
+.panel{text-align:center;width:100%;padding:clamp(22px,5vw,48px);border:1px solid #ffffff24;background:#ffffff0d;backdrop-filter:blur(14px);border-radius:30px;box-shadow:0 25px 90px #0005}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:#e5caff;font-size:11px;font-weight:700}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,8vw,5rem);line-height:1.04;margin:16px 0 12px;background:linear-gradient(100deg,#fff4e9,#ffacd0 48%,#cbb1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:#e9dff4;line-height:1.7;max-width:480px;margin:0 auto}
+button{font:600 14px 'DM Sans';border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary{background:linear-gradient(100deg,#ff91bd,#c39cff);color:#24142f;box-shadow:0 8px 28px #e68acb40;margin-top:26px}
+.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff2b}
+.hidden{display:none!important}
+.cake-wrap{margin:28px auto 22px;position:relative;width:250px;height:220px;display:flex;align-items:flex-end;justify-content:center}
+.cake{position:relative;width:210px;height:105px;border-radius:18px 18px 24px 24px;background:linear-gradient(90deg,#e98eae,#ffbed0 50%,#e98eae);box-shadow:inset 0 -12px #c96f98,0 15px 30px #0004}
+.cake:before{content:"";position:absolute;top:-13px;left:0;width:100%;height:35px;background:#fff0e8;border-radius:50% 50% 13px 13px;box-shadow:inset 0 -6px #f5c3d0}
+.cake:after{content:"";position:absolute;left:0;right:0;top:16px;height:14px;background:radial-gradient(circle at 18px 0,#fff0e8 12px,transparent 13px) repeat-x;background-size:36px 20px}
+.plate{position:absolute;bottom:0;width:250px;height:14px;background:linear-gradient(#fff,#d7c5e8);border-radius:50%;box-shadow:0 8px 15px #0004}
+.candles{position:absolute;z-index:2;top:48px;display:flex;gap:22px}
+.candle{width:12px;height:57px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 7px,#a88be8 7px 13px);position:relative}
+.flame{position:absolute;width:15px;height:23px;background:radial-gradient(ellipse at 50% 70%,#fff7a8 0 20%,#ffb33d 45%,#ff6b35 75%);border-radius:50% 50% 45% 45%;top:-26px;left:-1px;transform-origin:50% 90%;animation:flicker .55s infinite alternate;filter:drop-shadow(0 0 9px #ffb33d)}
+@keyframes flicker{to{transform:rotate(7deg) scale(.88);filter:drop-shadow(0 0 14px #ffcf70)}}
+.smoke{position:absolute;top:-35px;left:4px;width:7px;height:25px;border-radius:50%;background:#ddd9;filter:blur(3px);animation:smoke 1.2s forwards}
+@keyframes smoke{to{transform:translateY(-25px) scale(2);opacity:0}}
+.wish{font-family:'Playfair Display',serif;font-size:clamp(1.35rem,4vw,2rem);color:#ffe0ed;line-height:1.5;margin:22px auto 12px}
+.message{max-width:520px;margin:0 auto;color:#eee4f5;line-height:1.85;white-space:pre-line}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.signature{color:#cdb9e5;font-size:13px;margin-top:26px}
+.heart{display:inline-block;color:#ff91bd;animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.25)}}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.8}}
+footer{font-size:11px;color:#aa96bf;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+<section class="panel" id="intro">
+  <div class="eyebrow">A tiny surprise, made with love</div>
+  <h1>Hey, little sis! ✨</h1>
+  <p class="subtitle">Someone has a very important message for you.<br>Ready to open your surprise?</p>
+  <button class="primary" id="openBtn">Open your surprise <span>→</span></button>
+  <footer>psst… this page was coded just for you</footer>
+</section>
+
+<section class="panel hidden" id="birthday">
+  <div class="eyebrow">Today is all about you</div>
+  <h1>Happy Birthday! 🎂</h1>
+  <p class="subtitle">To the sweetest little sister — may your day be as lovely as your smile.</p>
+  <div class="cake-wrap" aria-label="A birthday cake with three candles">
+    <div class="candles">
+      <div class="candle"><span class="flame"></span></div>
+      <div class="candle"><span class="flame"></span></div>
+      <div class="candle"><span class="flame"></span></div>
+    </div>
+    <div class="cake"></div><div class="plate"></div>
+  </div>
+  <p class="wish">Make a wish… then blow out your candles! 💗</p>
+  <p class="message">I hope this new year of your life brings you endless happiness, good health, big dreams, and beautiful moments.
+
+Keep smiling, keep shining, and never forget how special you are. No matter how much you grow up, you'll always be my little sister.
+
+May Allah bless you with success, protect you from every sadness, and make all your beautiful wishes come true. Ameen. 🤍</p>
+  <div class="actions">
+    <button class="primary" id="blowBtn">🌬️ Blow out candles</button>
+    <button class="secondary" id="againBtn">Celebrate again ✨</button>
+  </div>
+  <div class="signature">Made with <span class="heart">♥</span> by your big sibling</div>
+</section>
+</main>
+<script>
+const intro=document.getElementById('intro'), birthday=document.getElementById('birthday');
+document.getElementById('openBtn').addEventListener('click',()=>{intro.classList.add('hidden');birthday.classList.remove('hidden');confetti(55)});
+function confetti(count=45){
+ const colors=['#ff91bd','#c39cff','#ffe7a8','#9ce8dc','#ffffff'];
+ for(let i=0;i<count;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*.8)+'s';p.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(p);setTimeout(()=>p.remove(),7000)}
+}
+document.getElementById('blowBtn').addEventListener('click',()=>{
+ document.querySelectorAll('.flame').forEach(f=>{if(f.style.display!=='none'){f.style.display='none';const s=document.createElement('i');s.className='smoke';f.parentElement.appendChild(s)}});
+ document.querySelector('.wish').textContent='Wish sent to the universe! ✨💗';
+ document.getElementById('blowBtn').textContent='🎉 Candles blown!';
+ document.getElementById('blowBtn').disabled=true;
+ confetti(100);
+});
+document.getElementById('againBtn').addEventListener('click',()=>{
+ document.querySelectorAll('.flame').forEach(f=>f.style.display='block');
+ document.querySelectorAll('.smoke').forEach(s=>s.remove());
+ document.querySelector('.wish').textContent='Make a wish… then blow out your candles! 💗';
+ document.getElementById('blowBtn').textContent='🌬️ Blow out candles';
+ document.getElementById('blowBtn').disabled=false;confetti(70);
+});
+</script>
+</body>
+</html>
